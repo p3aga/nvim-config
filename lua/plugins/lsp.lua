@@ -72,12 +72,11 @@ return {
     cmd = { 'ConformInfo' },
     keys = {
       {
-        '<leader>f',
+        '<leader>d',
         function()
           require('conform').format { async = true }
         end,
         mode = '',
-        desc = 'Format buffer',
       },
     },
     ---@module 'conform'

@@ -58,6 +58,7 @@ return {
           { '<leader>tX', desc = 'Buffer diagnostics' },
           -- others
           { '<leader>l', desc = 'Lazy' },
+          { '<leader>d', desc = 'Format' },
         },
       },
     },
