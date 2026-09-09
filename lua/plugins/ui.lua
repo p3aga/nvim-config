@@ -89,4 +89,17 @@ return {
       require('mini.icons').mock_nvim_web_devicons()
     end,
   },
+  {
+    "max397574/better-escape.nvim",
+    version = "v2*",
+    opts = {
+      mappings = {
+        i = {
+          j = {
+            k = "<Esc>"
+          }
+        }
+      }
+    }
+  }
 }
