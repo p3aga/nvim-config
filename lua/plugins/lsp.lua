@@ -50,7 +50,10 @@ return {
       { '<leader>m', '<cmd>Mason<CR>', 'Mason Menu' },
     },
     config = function()
-      require 'plugins.config.mason'
+      local servers = require 'plugins.config.lsp.servers'
+
+      require('mason').setup()
+      require('mason-lspconfig').setup { ensure_installed = servers }
     end,
   },
   {
@@ -90,9 +93,6 @@ return {
       },
       default_format_opts = {
         lsp_format = 'fallback',
-      },
-      format_on_save = {
-        timeout_ms = 500,
       },
     },
     init = function()
