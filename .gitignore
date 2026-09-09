@@ -1,4 +1,3 @@
 plugin
 *.bkp
 .venv
-lazy-lock.json
