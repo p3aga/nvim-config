@@ -50,7 +50,7 @@ return {
           { '<leader>gx', desc = 'Git buffer commits' },
           { '<leader>gt', desc = 'Git tags' },
           { '<leader>gb', desc = 'Git branches' },
-          -- oil files
+          -- Mini files
           { '<leader>e', desc = 'File explorer' },
           -- trouble
           { '<leader>t', group = 'Lsp' },
@@ -63,75 +63,29 @@ return {
     },
   },
   {
-    'nvim-neo-tree/neo-tree.nvim',
-    branch = 'v3.x',
-    lazy = false,
-    dependencies = {
-      'nvim-lua/plenary.nvim',
-      'MunifTanjim/nui.nvim',
+    'nvim-mini/mini.files',
+    version = '*',
+    dependencies = 'echasnovski/mini.icons',
+    keys = {
+      { '<leader>e', '<cmd>lua MiniFiles.open()<CR>', 'Mini files' },
     },
-    opts = {
-      default_component_configs = {
-        indent = {
-          with_expanders = true,
-          expander_collapsed = '',
-          expander_expanded = '',
-        },
-        icon = {
-          folder_closed = '󰉋',
-          folder_open = '',
-          folder_empty = '',
-          default = '',
-        },
-        name = {
-          use_git_status_colors = true,
-        },
-        git_status = {
-          symbols = {
-            deleted = '',
-            renamed = '➜',
-            untracked = '',
-            unstaged = '',
-            staged = '',
-            ignored = '◌',
-            conflict = '',
-          },
-        },
-      },
-      window = {
-        width = 40,
-      },
-      filesystem = {
-        filtered_items = {
-          hide_dotfiles = false,
-          hide_gitignored = false,
-          hide_by_name = {
-            '.git',
-          },
-        },
-      },
-      source_selector = {
-        winbar = true,
-        statusline = false,
-      },
-      event_handlers = {
-        {
-          event = 'file_opened',
-          handler = function()
-            vim.cmd 'Neotree close'
+    config = function()
+      require('mini.files').setup {
+        content = {
+          filter = function(entry)
+            return entry.name ~= '.git'
           end,
         },
-      },
-    },
+      }
+    end,
   },
   {
     'echasnovski/mini.icons',
-    version = 'v0.16.*',
+    version = '*',
     lazy = true,
     config = function()
       require('mini.icons').setup()
       require('mini.icons').mock_nvim_web_devicons()
     end,
   },
-  { 'christoomey/vim-tmux-navigator', event = 'VeryLazy' },
 }
