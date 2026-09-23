@@ -90,16 +90,16 @@ return {
     end,
   },
   {
-    "max397574/better-escape.nvim",
-    version = "v2*",
+    'max397574/better-escape.nvim',
+    version = 'v2*',
     opts = {
       mappings = {
         i = {
           j = {
-            k = "<Esc>"
-          }
-        }
-      }
-    }
-  }
+            k = '<Esc>',
+          },
+        },
+      },
+    },
+  },
 }
