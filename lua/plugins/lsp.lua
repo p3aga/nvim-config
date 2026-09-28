@@ -14,10 +14,9 @@ return {
   {
     'saghen/blink.cmp',
     version = 'v1.*',
-    dependencies = 'L3MON4D3/LuaSnip',
+    dependencies = 'rafamadriz/friendly-snippets',
     lazy = true,
     opts = {
-      snippets = { preset = 'luasnip' },
       completion = {
         menu = {
           auto_show = true,
@@ -54,16 +53,6 @@ return {
 
       require('mason').setup()
       require('mason-lspconfig').setup { ensure_installed = servers }
-    end,
-  },
-  {
-    'L3MON4D3/LuaSnip',
-    version = 'v2.*',
-    dependencies = 'rafamadriz/friendly-snippets',
-    build = 'make install_jsregexp',
-    lazy = true,
-    config = function()
-      require('luasnip.loaders.from_vscode').lazy_load()
     end,
   },
   {
