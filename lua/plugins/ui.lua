@@ -88,5 +88,12 @@ return {
       require('mini.icons').setup()
       require('mini.icons').mock_nvim_web_devicons()
     end,
-  }
+  },
+  {
+    'nvim-mini/mini.notify',
+    version = '*',
+    config = function()
+      require('mini.notify').setup()
+    end
+  },
 }
