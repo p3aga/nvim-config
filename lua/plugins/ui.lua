@@ -85,8 +85,13 @@ return {
     version = '*',
     lazy = true,
     config = function()
-      require('mini.icons').setup()
-      require('mini.icons').mock_nvim_web_devicons()
+      local miniIcons = require('mini.icons')
+      miniIcons.setup({
+        filetype = {
+          ['markdown.mdx'] = { glyph = '󰍔', hl = 'MiniIconsYellow' }
+        }
+      })
+      miniIcons.mock_nvim_web_devicons()
     end,
   },
   {
