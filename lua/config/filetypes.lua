@@ -3,4 +3,3 @@ vim.filetype.add {
     mdx = 'markdown.mdx',
   },
 }
-

@@ -94,6 +94,6 @@ return {
     version = '*',
     config = function()
       require('mini.notify').setup()
-    end
+    end,
   },
 }

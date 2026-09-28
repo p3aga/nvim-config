@@ -8,7 +8,7 @@ function Close_buffer_or_exit()
   local currentBufferUnsaved =
     vim.api.nvim_get_option_value('modified', { buf = vim.fn.bufnr() })
   if currentBufferUnsaved then
-    vim.notify('Save or restore the file!!!')
+    vim.notify 'Save or restore the file!!!'
   elseif countBufs > 1 then
     vim.api.nvim_command 'bd'
   else
