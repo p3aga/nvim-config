@@ -1,5 +1,4 @@
-lazy-lock.json
-plugin
 *.bkp
 .venv
 *.log
+.agents

@@ -1,3 +1,8 @@
+vim.pack.add {
+  'https://github.com/nvim-tree/nvim-web-devicons',
+  'https://github.com/nvim-lualine/lualine.nvim',
+}
+
 local palette = require('catppuccin.palettes').get_palette 'mocha'
 local lualine_color_theme = require 'catppuccin.utils.lualine'()
 

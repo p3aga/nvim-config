@@ -19,5 +19,3 @@ end
 keymap.set('n', '<S-l>', '<cmd>bnext<CR>')
 keymap.set('n', '<S-h>', '<cmd>bprev<CR>')
 keymap.set('n', '<S-x>', Close_buffer_or_exit)
-
-keymap.set('n', '<leader>l', '<cmd>Lazy<CR>')
