@@ -1,7 +1,7 @@
 return {
   {
     'nvim-lualine/lualine.nvim',
-    dependencies = 'echasnovski/mini.icons',
+    dependencies = 'nvim-tree/nvim-web-devicons',
     event = 'VeryLazy',
     config = function()
       require 'plugins.config.lualine'
@@ -9,7 +9,7 @@ return {
   },
   {
     'ibhagwan/fzf-lua',
-    dependencies = 'echasnovski/mini.icons',
+    dependencies = 'nvim-tree/nvim-web-devicons',
     keys = {
       { '<leader>ff', '<cmd>FzfLua files<CR>', 'Find files' },
       { '<leader>fb', '<cmd>FzfLua buffers<CR>', 'Find buffers' },
@@ -64,41 +64,24 @@ return {
     },
   },
   {
-    'nvim-mini/mini.files',
-    version = '*',
-    dependencies = 'echasnovski/mini.icons',
+    'stevearc/oil.nvim',
+    version = 'v2.15.*',
+    dependencies = 'nvim-tree/nvim-web-devicons',
     keys = {
-      { '<leader>e', '<cmd>lua MiniFiles.open()<CR>', 'Mini files' },
+      { '<leader>e', '<cmd>Oil<CR>', 'Oil files' }
     },
     config = function()
-      require('mini.files').setup {
-        content = {
-          filter = function(entry)
-            return entry.name ~= '.git'
-          end,
+      require('oil').setup({
+        view_options = {
+          is_hidden_file = function(name, _)
+            return name == '.git'
+          end
         },
-      }
-    end,
-  },
-  {
-    'echasnovski/mini.icons',
-    version = '*',
-    lazy = true,
-    config = function()
-      local miniIcons = require('mini.icons')
-      miniIcons.setup({
-        filetype = {
-          ['markdown.mdx'] = { glyph = '󰍔', hl = 'MiniIconsYellow' }
+        keymaps = {
+          ['<leader>e'] = { 'actions.close', mode = 'n' }
         }
       })
-      miniIcons.mock_nvim_web_devicons()
-    end,
+    end
   },
-  {
-    'nvim-mini/mini.notify',
-    version = '*',
-    config = function()
-      require('mini.notify').setup()
-    end,
-  },
+  { 'nvim-tree/nvim-web-devicons', lazy = true },
 }
